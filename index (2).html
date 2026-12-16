@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivicPulse Nagpur</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>🏙️ CivicPulse Nagpur</h1><p>Smart Civic Problem Reporting &amp; Resolution System</p></header>
+<nav>
+  <button id="citizenNav">Citizen Portal</button>
+  <button id="loginNav">Admin Login</button>
+  <button id="dashboardNav">Admin Dashboard</button>
+</nav>
+<main>
+  <section id="citizenSection"><div class="panel">
+    <h2>Submit a Civic Complaint</h2><p class="hint">Report a civic problem in Nagpur. Select its location on the map.</p>
+    <form id="complaintForm">
+      <div class="grid">
+        <div><label for="category">Problem Category</label><select id="category" required><option value="">Select category</option><option>Road Damage / Pothole</option><option>Garbage / Waste</option><option>Water Leakage</option><option>Street Light</option><option>Drainage Problem</option><option>Traffic Problem</option><option>Other</option></select></div>
+        <div><label for="area">Area / Locality</label><input id="area" required placeholder="Example: Dharampeth"></div>
+        <div><label for="priority">Priority</label><select id="priority"><option>Normal</option><option>High</option><option>Urgent</option></select></div>
+      </div>
+      <label for="description">Describe the problem</label><textarea id="description" required placeholder="Explain the problem..."></textarea>
+      <h3>Select Problem Location</h3><p class="hint">Map par problem wali jagah click karo. Latitude aur longitude automatically fill honge.</p>
+      <div id="citizenMap"></div>
+      <div class="grid"><div><label for="latitude">Latitude</label><input id="latitude" type="number" step="any" required placeholder="Select on map"></div><div><label for="longitude">Longitude</label><input id="longitude" type="number" step="any" required placeholder="Select on map"></div></div>
+      <br><button id="submitBtn" type="submit">Submit Complaint</button><div id="citizenMessage" aria-live="polite"></div>
+    </form>
+  </div></section>
+  <section id="loginSection" class="hidden"><div class="panel"><h2>Admin Login</h2><p class="hint">Use the email and password created in Firebase Authentication.</p>
+    <form id="loginForm"><label for="email">Email</label><input id="email" type="email" required placeholder="Admin email"><label for="password">Password</label><input id="password" type="password" required placeholder="Admin password"><br><br><button id="loginBtn" type="submit">Login</button></form><div id="loginMessage" aria-live="polite"></div>
+  </div></section>
+  <section id="adminSection" class="hidden">
+    <div class="panel"><h2>Admin Dashboard</h2><p id="welcomeText">Admin dashboard</p><button id="logoutBtn" class="danger">Logout</button> <button id="csvBtn" class="secondary">Export CSV</button><div id="adminMessage"></div></div>
+    <div class="stats">
+      <div class="stat">Total Complaints<strong id="total">0</strong></div><div class="stat">Pending<strong id="pending">0</strong></div><div class="stat">In Progress<strong id="progress">0</strong></div><div class="stat">Resolved<strong id="resolved">0</strong></div><div class="stat">High / Urgent<strong id="high">0</strong></div>
+    </div>
+    <div class="panel"><h2>Manage Complaints</h2><div class="grid"><div><label for="search">Search</label><input id="search" placeholder="Search area or category"></div><div><label for="filter">Filter Status</label><select id="filter"><option>All</option><option>Pending</option><option>In Progress</option><option>Resolved</option></select></div></div><br>
+      <div class="table-wrap"><table><thead><tr><th>ID</th><th>Category</th><th>Area</th><th>Priority</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead><tbody id="complaintRows"><tr><td colspan="7">Login to load complaints.</td></tr></tbody></table></div>
+    </div>
+    <div class="panel"><h2>Complaint Locations</h2><div id="adminMap"></div></div>
+    <div class="panel"><h2>Analytics</h2><div id="analytics"></div></div>
+  </section>
+</main>
+<footer>CivicPulse Nagpur | Citizen-powered civic improvement</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module" src="app.js"></script>
+</body></html>

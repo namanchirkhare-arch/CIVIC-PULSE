@@ -1,0 +1,26 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172033}
+header{background:#142d4e;color:white;text-align:center;padding:20px}
+header h1{margin:0 0 7px}
+nav{background:white;padding:12px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+button{background:#1769aa;color:white;border:0;border-radius:7px;padding:11px 16px;cursor:pointer;font-weight:bold}
+button:hover{opacity:.88}button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#53657b}.danger{background:#c0392b}
+main{max-width:1100px;margin:22px auto;padding:0 14px}
+.panel{background:white;padding:20px;border-radius:12px;margin-bottom:18px;box-shadow:0 2px 10px #0001}
+h2{color:#142d4e;margin-top:0}
+label{display:block;font-weight:bold;margin:13px 0 6px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:7px;font-size:15px}
+textarea{min-height:90px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+#citizenMap,#adminMap{height:340px;width:100%;border-radius:9px;margin-top:12px}
+.hint{font-size:13px;color:#64748b}.hidden{display:none!important}
+.message{padding:12px;margin-top:12px;border-radius:7px;background:#e0f2fe;color:#075985;overflow-wrap:anywhere}
+.error{background:#fee2e2;color:#991b1b}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:white;padding:17px;border-radius:10px;box-shadow:0 2px 8px #0001}
+.stat strong{display:block;font-size:27px;color:#1769aa;margin-top:8px}
+.table-wrap{overflow-x:auto}table{width:100%;min-width:750px;border-collapse:collapse}
+th,td{padding:11px;border-bottom:1px solid #e2e8f0;text-align:left;font-size:13px}th{background:#edf3fa}
+footer{text-align:center;padding:22px;color:#64748b}.smallbtn{padding:7px 9px;margin:2px;font-size:12px}
+@media(max-width:600px){.panel{padding:14px}#citizenMap,#adminMap{height:290px}}
